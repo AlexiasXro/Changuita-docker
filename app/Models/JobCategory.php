@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class JobCategory extends Model
 {
+    /**
+     * Modelos.
+     * app\Models\JobCategory.php
+     */
     use HasFactory;
 
     protected $fillable = ['name', 'description'];

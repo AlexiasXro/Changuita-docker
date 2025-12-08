@@ -16,7 +16,11 @@ class PasswordResetMail extends Mailable
 
     /**
      * Create a new message instance.
+     *Clase responsable del envío del correo de restablecimiento de contraseña.
      *
+     * Esta clase construye el email que el usuario recibirá cuando solicite
+     * un restablecimiento de contraseña. Incluye el token necesario para
+     * completar el proceso.
      * @param  string  $token
      * @return void
      */

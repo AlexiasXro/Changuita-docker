@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class JobApplication extends Model
 {
+    /**
+     * Modelos.
+     * app\Models\JobApplication.php
+     */
     use HasFactory;
 
     protected $fillable = [

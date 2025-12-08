@@ -17,6 +17,13 @@ class AppServiceProvider extends ServiceProvider
 {
     /**
      * Register any application services.
+     *  Este provider registra todas las implementaciones concretas de servicios
+     * del sistema, vinculándolas a sus interfaces (contratos).
+     *
+     * Permite:
+     *  - Inyección de dependencias limpia
+     *  - Sustituir implementaciones sin modificar controladores
+     *  - Mantener la arquitectura desacoplada y escalable
      */
     public function register(){
     

@@ -2,25 +2,24 @@
 
 namespace App\Services\Implementations;
 
-
 use App\Services\Contracts\JobCategoryServiceInterface;
-
-
 use App\Models\JobCategory;
-
 use Illuminate\Http\Request;
-
 
 class JobCategoryServiceImpl implements JobCategoryServiceInterface {
 
-    public function allCategories(){
-        
-        $categories = JobCategory::all();
-        return $categories;
-
+    /**
+     * Devuelve todas las categorías disponibles.
+     */
+    public function allCategories() {
+        return JobCategory::all();
     }
 
-    public function storeCategory(Request $request){
+    /**
+     * Crea una nueva categoría a partir del Request.
+     * Valida datos básicos antes de guardar.
+     */
+    public function storeCategory(Request $request) {
 
         $request->validate([
             'name' => 'required|string|max:255',
@@ -30,36 +29,38 @@ class JobCategoryServiceImpl implements JobCategoryServiceInterface {
         JobCategory::create($request->all());
 
         return "Categoria creada";
-
     }
 
-
-    public function editCategory($id){
-
-        $category = JobCategory::findOrFail($id); // Obtiene la categoría por ID
-
-        return $category;
+    /**
+     * Trae una categoría específica para edición.
+     */
+    public function editCategory($id) {
+        return JobCategory::findOrFail($id);
     }
 
-
-    public function destroyCategory($id){
+    /**
+     * Elimina una categoría por su ID.
+     */
+    public function destroyCategory($id) {
         $category = JobCategory::findOrFail($id);
         $category->delete();
 
         return "Categoria eliminada con exito";
     }
 
+    /**
+     * Actualiza una categoría existente.
+     */
+    public function updateCategory(Request $request, $id) {
 
-    public function updateCategory(Request $request, $id){
         $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'required|string|max:1000',
         ]);
-    
+
         $category = JobCategory::findOrFail($id);
         $category->update($request->only('name', 'description'));
 
         return "Categoria actualizada con exito";
-
     }
 }

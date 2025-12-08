@@ -2,9 +2,12 @@
 
 namespace Database\Seeders;
 
+use App\Models\UserProfile; // 
 use App\Models\User;
+
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -13,13 +16,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-         //User::factory(10)->create();
+        // Categorías
+        $this->call(JobCategorySeeder::class);
+        // Crea 10 perfiles de usuario con sus usuarios asociados
+        UserProfile::factory()->count(10)->create();
 
          User::factory()->create([
              'name' => 'admin',
-             'email' => 'test@example.com',
+             'email' => 'test@admin.com',
              'role' => 'admin',
-             'password' => '123456admin',
+             'password' =>  Hash::make('admin123'),
          ]);
     }
 }

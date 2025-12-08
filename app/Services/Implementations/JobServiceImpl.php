@@ -8,34 +8,32 @@ use App\Models\JobCategory;
 use Illuminate\Http\Request;
 use App\Services\Contracts\AuthServiceInterface;
 
-class JobServiceImpl implements JobServiceInterface{
+class JobServiceImpl implements JobServiceInterface {
 
-
-
-
+    /**
+     * Maneja el usuario autenticado (inyectado por contrato).
+     */
     protected $userAuth;
 
-
-
-    public function __construct( AuthServiceInterface $userAuth)
+    public function __construct(AuthServiceInterface $userAuth)
     {
-       
         $this->userAuth = $userAuth;
     }
 
-
-
-    public function showJobsAndCategory(){
-
-        $jobs = Job::with(['userProfile', 'category'])->get();
-        
-
-        return $jobs;
-
+    /**
+     * Devuelve todas las publicaciones con su categoría y perfil del usuario.
+     */
+    public function showJobsAndCategory()
+    {
+        return Job::with(['userProfile', 'category'])->get();
     }
 
-    public function store(Request $request){
-
+    /**
+     * Crea una publicación de trabajo para el usuario autenticado.
+     * Valida datos básicos antes de guardar.
+     */
+    public function store(Request $request)
+    {
         $request->validate([
             'job_title' => 'required|string|max:50',
             'modality' => 'required|in:presencial,hibrida,remoto',
@@ -46,9 +44,6 @@ class JobServiceImpl implements JobServiceInterface{
             'category_id' => 'required|exists:job_categories,id',
         ]);
 
-
-
-    
         Job::create([
             'user_id' => $this->userAuth->getAuthenticatedUser()->id,
             'category_id' => $request->category_id,
@@ -60,41 +55,42 @@ class JobServiceImpl implements JobServiceInterface{
             'job_description' => $request->job_description,
         ]);
 
-
-        return "Publicacion Creada";
-
+        return "Publicación creada";
     }
 
-    public function show($id){
-
-        $job = Job::findOrFail($id);
-        return $job;
-    }
-    public function showAllPubsForId($id){
-
-
-        $jobs = Job::where('user_id', $id)->get();
-
-        return $jobs;
-
+    /**
+     * Devuelve una publicación puntual.
+     */
+    public function show($id)
+    {
+        return Job::findOrFail($id);
     }
 
+    /**
+     * Muestra todas las publicaciones de un usuario.
+     */
+    public function showAllPubsForId($id)
+    {
+        return Job::where('user_id', $id)->get();
+    }
+
+    /**
+     * Elimina una publicación.
+     */
     public function destroy($id)
     {
-        // Lógica para eliminar la categoría por ID
         $job = Job::findOrFail($id);
         $job->delete();
 
         return "Trabajo eliminado correctamente";
     }
 
-    public function updateJob(Request $request , $id){
-
-        $job = Job::findOrFail($id);
-
-
-
-        $validatedData = $request->validate([
+    /**
+     * Actualiza datos de una publicación existente.
+     */
+    public function updateJob(Request $request, $id)
+    {
+        $validated = $request->validate([
             'job_title' => 'required|string|max:255',
             'modality' => 'required|in:presencial,hibrida,remoto',
             'work_schedule' => 'required|in:Full time,Part time',
@@ -103,20 +99,18 @@ class JobServiceImpl implements JobServiceInterface{
             'job_description' => 'required|string',
             'category_id' => 'required|exists:job_categories,id',
         ]);
-    
-        // Buscar el trabajo por ID
-        
-    
-        $job->update($validatedData);
+
+        $job = Job::findOrFail($id);
+        $job->update($validated);
 
         return "Trabajo actualizado correctamente";
-
-
     }
 
-    public function incrementView($job){
+    /**
+     * Suma una vista a la publicación.
+     */
+    public function incrementView($job)
+    {
         $job->increment('views');
-
     }
-
 }

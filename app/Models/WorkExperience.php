@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class WorkExperience extends Model
 {
+    /**
+     * Modelos.
+     * app\Models\WorkExperience.php
+     */
     use HasFactory;
 
     protected $fillable = ['user_id', 'job_title', 'company', 'start_date', 'end_date', 'current'];

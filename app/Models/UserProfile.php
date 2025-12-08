@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class UserProfile extends Model
 {
+    /**
+     * Modelos.
+     * app\Models\UserProfile.php
+     */
     use HasFactory;
 
     protected $fillable = [

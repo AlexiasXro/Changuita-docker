@@ -8,6 +8,10 @@ use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
+    /**
+     * Modelos.
+     * app\Models\User.php
+     */
     use HasFactory, Notifiable;
 
     protected $fillable = [

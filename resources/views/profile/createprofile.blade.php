@@ -43,6 +43,78 @@
                     </label>
                 </div>
 
+<script>
+async function resizeImage(file, maxWidth = 800, maxHeight = 800) {
+    return new Promise((resolve) => {
+        const img = new Image();
+        const reader = new FileReader();
+
+        reader.onload = (e) => img.src = e.target.result;
+
+        img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let width = img.width;
+            let height = img.height;
+
+            if (width > height) {
+                if (width > maxWidth) {
+                    height *= maxWidth / width;
+                    width = maxWidth;
+                }
+            } else {
+                if (height > maxHeight) {
+                    width *= maxHeight / height;
+                    height = maxHeight;
+                }
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+
+            canvas.toBlob((blob) => {
+                resolve(new File([blob], file.name, { type: blob.type }));
+            }, "image/jpeg", 0.7);
+        };
+
+        reader.readAsDataURL(file);
+    });
+}
+
+
+//  LISTENER CORRECTO → fileInput
+document.getElementById('fileInput').addEventListener('change', async function (e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    // VALIDAR TIPO
+    if (!['image/jpeg', 'image/png'].includes(file.type)) {
+        alert("Selecciona una imagen válida (JPG o PNG)");
+        e.target.value = '';
+        return;
+    }
+
+    //  PREVIEW
+    const readerPreview = new FileReader();
+    readerPreview.onload = (ev) => {
+        document.getElementById('imagePreview').src = ev.target.result;
+    };
+    readerPreview.readAsDataURL(file);
+
+    //  COMPRESIÓN
+    const resized = await resizeImage(file);
+
+    //  Reemplazar el archivo original con el comprimido
+    const dt = new DataTransfer();
+    dt.items.add(resized);
+    e.target.files = dt.files;
+
+    console.log("Imagen comprimida lista para enviar:", resized);
+});
+</script>
+
 
 
                 <div class="flex flex-col sm:flex-row gap-6 mb-4">

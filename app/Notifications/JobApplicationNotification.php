@@ -10,6 +10,21 @@ use Illuminate\Notifications\Notification;
 
 class JobApplicationNotification extends Notification
 {
+    /**
+     * Notificación enviada cuando un usuario se postula a un trabajo.
+     *
+     * Esta notificación se guarda en la base de datos (tabla: notifications)
+     * y se utiliza para mostrar alertas en el panel del creador del trabajo.
+     *
+     * Estructura almacenada en la base de datos:
+     * [
+     *     'job_id'         => int,
+     *     'applicant_name' => string,
+     *     'job_title'      => string,
+     *     'message'        => string,
+     *     'created_at'     => datetime,
+     * ]
+     */
     use Queueable;
 
     protected $applicantName;
