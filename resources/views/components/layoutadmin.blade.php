@@ -14,13 +14,6 @@
 
     <script src="/htmx-v1-9-12.min.js"></script>
 
-    
-
-
-
-
-
-
 
 </head>
 <!--ESTRUCTURA PARA EL ADMINISTRADOR-->
@@ -30,11 +23,11 @@
         <!-- Título del Dashboard -->
         <h1 class="text-2xl font-bold flex items-center space-x-2">
             <!-- SVG Icono -->
-            <svg class="w-6 h-6 text-dark-800 dark:text-light-100 moving-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" fill="none" viewBox="0 0 24 24">
-    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-        d="m4 12 8-8 8 8M6 10.5V19a1 1 0 0 0 1 1h3v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h3a1 1 0 0 0 1-1v-8.5" />
-</svg>
+            <svg class="w-6 h-6 text-dark-800 dark:text-light-100 moving-icon" aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="m4 12 8-8 8 8M6 10.5V19a1 1 0 0 0 1 1h3v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h3a1 1 0 0 0 1-1v-8.5" />
+            </svg>
 
             <!-- Texto del encabezado -->
             <span>Panel</span>
@@ -49,7 +42,7 @@
         </div>
 
         <!-- Barra de Búsqueda -->
-       
+
 
         <!-- Información del Usuario -->
         <div class="flex items-center space-x-4">
@@ -57,14 +50,15 @@
         </div>
 
         <!-- Notificaciones -->
-       
+
 
         <form action="{{ route('logout') }}" method="POST" id="logout-form" style="display: none;">
-    @csrf
-    </form>
-    <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="text-danger-500 hover:text-danger-600">
-    Cerrar sesión
-    </a>
+            @csrf
+        </form>
+        <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+            class="text-danger-500 hover:text-danger-600">
+            Cerrar sesión
+        </a>
     </header>
 
     <div class="flex">
@@ -91,16 +85,17 @@
                         class="text-dark-300 hover:text-light-200 block">Publicaciones</a></li>
                 <li><a href="{{ route('admin.subscriptions') }}"
                         class="text-dark-300 hover:text-light-200 block">Suscripciones</a></li>
-                <li><a href="{{ route('admin.category') }}" class="text-dark-300 hover:text-light-200 block">Categoria</a>
+                <li><a href="{{ route('admin.category') }}"
+                        class="text-dark-300 hover:text-light-200 block">Categoria</a>
                 </li>
-                
+
                 <li><a href="#" class="text-dark-300 hover:text-light-200 block">Análisis</a>
                 </li>
-                
-               
+
+
             </ul>
         </nav>
-        
+
 
 
         {{ $slot }}

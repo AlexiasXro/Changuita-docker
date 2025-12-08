@@ -2,7 +2,7 @@
     <header>
         @include('blocks.nav')
     </header>
-    <main class="pt-20">
+    <main class="pt-20 flex-grow">
         <!-- Contenedor Principal -->
 
         {{ $slot }}
