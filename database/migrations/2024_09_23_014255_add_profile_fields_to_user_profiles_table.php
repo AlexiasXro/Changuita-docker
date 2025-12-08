@@ -8,6 +8,7 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
+     * database\migrations\2024_09_23_014255_add_profile_fields_to_user_profiles_table.php
      */
     public function up()
     {

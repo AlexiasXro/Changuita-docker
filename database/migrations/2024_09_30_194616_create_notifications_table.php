@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
+    /**database\migrations\2024_09_30_194616_create_notifications_table.php
      * Run the migrations.
      */
     public function up(): void

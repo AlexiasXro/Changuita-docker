@@ -8,6 +8,10 @@ use Illuminate\Support\Facades\Schema;
 
 class CreatePasswordResetsTable extends Migration
 {
+    /**
+     * Run the migrations.
+     *database\migrations\2024_09_06_135905_create_password_resets_table.php
+     */
     public function up()
     {
         Schema::create('password_resets', function (Blueprint $table) {

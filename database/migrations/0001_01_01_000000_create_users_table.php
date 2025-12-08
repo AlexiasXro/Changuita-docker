@@ -8,6 +8,7 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
+     * database\migrations\0001_01_01_000000_create_users_table.php
      */
     public function up(): void
     {

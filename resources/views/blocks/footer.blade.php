@@ -1,5 +1,5 @@
 
-<footer class=" bottom-0 left-0 z-20 w-full p-4 bg-light mt-auto border-t  border-dark-200 shadow md:flex md:items-center md:justify-between md:p-6 dark:bg-dark-950 dark:border-dark-600">
+<footer class=" bottom-0 left-0 z-200 w-full p-4 bg-light-100 mt-auto border-t  border-dark-200 shadow md:flex md:items-center md:justify-between md:p-6 dark:bg-dark-950 dark:border-dark-600">
         <span class="text-sm text-dark-500 sm:text-center dark:text-dark-400">© 2024 <a href="" class="hover:underline">Programosos™</a>. Todos los derechos recervados.
         </span>
         <ul class="flex flex-wrap items-center mt-3 text-sm font-medium text-dark-500 dark:text-dark-400 sm:mt-0">

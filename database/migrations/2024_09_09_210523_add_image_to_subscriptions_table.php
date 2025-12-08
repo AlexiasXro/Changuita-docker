@@ -6,6 +6,11 @@ use Illuminate\Support\Facades\Schema;
 
 class AddImageToSubscriptionsTable extends Migration
 {
+     /**
+     * Run the migrations.
+     *database\migrations\2024_09_09_210523_add_image_to_subscriptions_table.php
+     * 
+     */
     public function up()
     {
         Schema::table('subscriptions', function (Blueprint $table) {

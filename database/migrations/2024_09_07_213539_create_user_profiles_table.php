@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     /**
      * Run the migrations.
-     *
+     *database\migrations\2024_09_07_213539_create_user_profiles_table.php
      * @return void
      */
     public function up(): void

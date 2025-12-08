@@ -6,6 +6,10 @@ use Illuminate\Support\Facades\Schema;
 
 class CreateJobsTable extends Migration
 {
+    /**
+     * Run the migrations.
+     * database\migrations\2024_09_23_085859_create_jobs_table.php
+     */
     public function up()
     {
         Schema::create('jobs', function (Blueprint $table) {

@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     /**
      * Run the migrations.
+     * database\migrations\2024_08_31_120637_create_subscriptions_table.php
      *
      * @return void
      */

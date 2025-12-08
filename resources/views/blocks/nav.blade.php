@@ -22,7 +22,17 @@
                             trabajo</span>
                     </div>
                 </a>
-
+                <div class="hidden md:flex items-center space-x-4">
+                    <button id="show-filters-button"
+                        class="flex items-center px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1114.35 5.5a7.5 7.5 0 012.3 10.15z" />
+                        </svg>
+                        Buscar
+                    </button>
+                </div>
                 <!-- dia noche -->
                 <button id="theme-toggle" type="button"
                     class="flex items-center p-4 text-dark-500 dark:text-dark-400 hover:text-dark-700 dark:hover:text-dark-300 focus:outline-none   text-sm transition duration-300 ease-in-out transform hover:scale-105">
@@ -101,14 +111,14 @@
                                     preserveAspectRatio="xMidYMid meet">
                                     <g transform="translate(0,100) scale(0.1,-0.1)" fill="currentColor" stroke="none">
                                         <path d="M448 828 c-13 -13 -45 -34 -72 -48 -77 -39 -106 -88 -118 -196 -13
-                        -124 -24 -158 -63 -200 -34 -36 -53 -90 -41 -119 4 -12 27 -15 121 -15 95 0
-                        115 -3 115 -15 0 -8 13 -29 29 -47 43 -48 119 -48 162 0 16 18 29 39 29 47 0
-                        12 20 15 115 15 94 0 117 3 121 15 12 29 -7 83 -41 119 -39 42 -50 76 -63 200
-                        -12 108 -41 157 -118 196 -27 14 -59 35 -72 48 -13 13 -34 22 -52 22 -18 0
-                        -39 -9 -52 -22z m62 -73 c0 -8 16 -19 40 -25 51 -14 96 -52 108 -93 6 -18 13
-                        -62 16 -98 9 -92 30 -156 62 -190 l28 -29 -264 0 -264 0 28 29 c32 34 53 98
-                        62 190 3 36 10 80 16 98 12 41 57 79 108 93 24 6 40 17 40 25 0 8 5 15 10 15
-                        6 0 10 -7 10 -15z" />
+                            -124 -24 -158 -63 -200 -34 -36 -53 -90 -41 -119 4 -12 27 -15 121 -15 95 0
+                            115 -3 115 -15 0 -8 13 -29 29 -47 43 -48 119 -48 162 0 16 18 29 39 29 47 0
+                            12 20 15 115 15 94 0 117 3 121 15 12 29 -7 83 -41 119 -39 42 -50 76 -63 200
+                            -12 108 -41 157 -118 196 -27 14 -59 35 -72 48 -13 13 -34 22 -52 22 -18 0
+                            -39 -9 -52 -22z m62 -73 c0 -8 16 -19 40 -25 51 -14 96 -52 108 -93 6 -18 13
+                            -62 16 -98 9 -92 30 -156 62 -190 l28 -29 -264 0 -264 0 28 29 c32 34 53 98
+                            62 190 3 36 10 80 16 98 12 41 57 79 108 93 24 6 40 17 40 25 0 8 5 15 10 15
+                            6 0 10 -7 10 -15z" />
                                     </g>
                                 </svg>
                                 <!-- Punto de notificación con conteo -->
@@ -299,7 +309,17 @@
                 </div>
             </a>
 
-
+            <div class="hidden md:flex items-center space-x-4">
+                <button id="show-filters-button"
+                    class="flex items-center px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1114.35 5.5a7.5 7.5 0 012.3 10.15z" />
+                    </svg>
+                    Buscar
+                </button>
+            </div>
             <!-- Tema oscuro/claro -->
             <button id="theme-toggle" type="button"
                 class="flex items-center p-4 text-dark-500 dark:text-dark-400 hover:text-dark-700 dark:hover:text-dark-300 focus:outline-none text-sm transition duration-300 ease-in-out transform hover:scale-105">
@@ -314,6 +334,7 @@
                         fill-rule="evenodd" clip-rule="evenodd"></path>
                 </svg>
             </button>
+
 
             <!-- Menú de navegación -->
             <div class="w-full flex justify-end md:w-auto">

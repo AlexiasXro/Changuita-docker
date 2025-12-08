@@ -8,7 +8,7 @@ class CreateJobApplicationsTable extends Migration
 {
     /**
      * Run the migrations.
-     *
+     *database\migrations\2024_09_25_031046_create_job_applications_table.php
      * @return void
      */
     public function up()

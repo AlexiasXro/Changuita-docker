@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 class CreateWorkExperiencesTable extends Migration
 {
-    /**
+    /**database\migrations\2024_10_11_043033_create_work_experiences_table.php
      * Run the migrations.
      *
      * @return void

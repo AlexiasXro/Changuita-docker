@@ -1,13 +1,20 @@
 <x-page>
-   
+
     <div class="flex flex-col lg:flex-row pt-4 ">
-        
+
 
         <!-- Panel izquierdo -->
-        <div id="panel"
-            class=" max-w-sm sm:max-w-screen-sm  p-4 bg-light-200 dark:bg-dark-950 overflow-hidden transition-all duration-300 ">
-            <div class="flex justify-between">
+        <div id="panel" class="max-w-sm sm:max-w-screen-sm p-4 bg-light-200 dark:bg-dark-950 
+            fixed top-28 left-0 h-[calc(100vh-4rem)] transition-all duration-300">
 
+            <h2 class="text-xl font-base ">Todas las Publicaciones</h2>
+            <div class="flex justify-between">
+                <!-- Título -->
+
+                <!-- Botón Limpiar Filtros -->
+                <button id="clear-filters-button" class="px-4 py-2 bg-gray-300 text-gray-800 rounded hover:bg-gray-400">
+                    Limpiar Filtros
+                </button>
                 <button id="open-modal-btn" class="m-4 p-2 text-light-600 dark:text-light-200 border rounded">
                     Crear Publicación
                 </button>
@@ -18,13 +25,12 @@
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="m15 19-7-7 7-7" />
                     </svg>
-
                 </button>
             </div>
 
             <hr class="text-dark-300 dark:text-dark-700 pb-2">
 
-            <div class="space-y-4 overflow-y-auto">
+            <div class="space-y-4 overflow-y-auto p-2  ">
                 <!-- Buscador de Categorías -->
                 <div>
                     <div class="relative flex">
@@ -39,26 +45,26 @@
                     </div>
                 </div>
                 @if(session('success'))
-    <div id="successMessage" class="message-success">
-        {{ session('success') }}
-    </div>
-    
-    <script>
-        // Esperar 5 segundos (5000 ms) antes de ocultar el mensaje
-        setTimeout(function() {
-            var successMessage = document.getElementById('successMessage');
-            if (successMessage) {
-                successMessage.style.transition = 'opacity 1s ease';
-                successMessage.style.opacity = '0'; // Iniciar la transición de desaparición
+                    <div id="successMessage" class="message-success">
+                        {{ session('success') }}
+                    </div>
 
-                // Remover el elemento del DOM después de que la transición termine
-                setTimeout(function() {
-                    successMessage.remove();
-                }, 500); // Tiempo de espera igual al de la transición (1 segundo)
-            }
-        }, 3000); // Mostrar el mensaje por 5 segundos
-    </script>
-@endif
+                    <script>
+                        // Esperar 5 segundos (5000 ms) antes de ocultar el mensaje
+                        setTimeout(function () {
+                            var successMessage = document.getElementById('successMessage');
+                            if (successMessage) {
+                                successMessage.style.transition = 'opacity 1s ease';
+                                successMessage.style.opacity = '0'; // Iniciar la transición de desaparición
+
+                                // Remover el elemento del DOM después de que la transición termine
+                                setTimeout(function () {
+                                    successMessage.remove();
+                                }, 500); // Tiempo de espera igual al de la transición (1 segundo)
+                            }
+                        }, 3000); // Mostrar el mensaje por 5 segundos
+                    </script>
+                @endif
                 <!-- Buscador de Provincia -->
                 <div>
 
@@ -134,22 +140,8 @@
 
 
         <!-- Contenido derecho: Publicaciones -->
-        <div class="flex-grow p-6">
-            <div class="flex items-center justify-between mb-4">
-                <button id="show-filters-button"
-                    class="flex items-center px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1114.35 5.5a7.5 7.5 0 012.3 10.15z" />
-                    </svg>
-                    Buscar
-                </button>
-                <h2 class="text-lg font-semibold">Todas las Publicaciones</h2>
-                <button id="clear-filters-button" class="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700">
-                    Limpiar Filtros
-                </button>
-            </div>
+        <div class="flex-grow lg:ml-[16rem] p-6 mt-20">
+           
             <!-- Aquí irán las publicaciones -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
@@ -343,130 +335,131 @@
 
             <!--FORMULARIO-->
             <form action="{{ route('jobs.store') }}" method="POST">
-    @csrf
-    <div class="flex flex-col space-y-4">
+                @csrf
+                <div class="flex flex-col space-y-4">
 
-        <div class="flex items-center space-x-4">
-            <div class="flex-1">
-                <label for="job_title" class="block text-dm font-medium text-dark-600 dark:text-light-100">
-                    Título de la Publicación
-                </label>
-                <input type="text" id="job_title" name="job_title" class="mt-1 block form-input w-full"
-                    placeholder="Ingrese el título de la publicación" required />
-            </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="flex-1">
+                            <label for="job_title" class="block text-dm font-medium text-dark-600 dark:text-light-100">
+                                Título de la Publicación
+                            </label>
+                            <input type="text" id="job_title" name="job_title" class="mt-1 block form-input w-full"
+                                placeholder="Ingrese el título de la publicación" required />
+                        </div>
 
-            <div class="flex-1">
-                <label for="modality" class="block text-dm font-medium text-dark-600 dark:text-light-100">
-                    Modalidad
-                </label>
-                <select id="modality" name="modality" class="mt-1 block form-input w-full" required>
-                    <option value="">Seleccionar modalidad</option>
-                    <option value="presencial">Presencial</option>
-                    <option value="remoto">Remoto</option>
-                    <option value="hibrida">Híbrido</option>
-                </select>
-            </div>
-        </div>
+                        <div class="flex-1">
+                            <label for="modality" class="block text-dm font-medium text-dark-600 dark:text-light-100">
+                                Modalidad
+                            </label>
+                            <select id="modality" name="modality" class="mt-1 block form-input w-full" required>
+                                <option value="">Seleccionar modalidad</option>
+                                <option value="presencial">Presencial</option>
+                                <option value="remoto">Remoto</option>
+                                <option value="hibrida">Híbrido</option>
+                            </select>
+                        </div>
+                    </div>
 
-        <div class="flex space-x-4">
-            <div class="flex-1">
-                <label for="category_id"
-                    class="block text-dm font-medium text-dark-600 dark:text-light-100">
-                    Categoría
-                </label>
-                <select id="category_id" name="category_id" class="mt-1 block form-input w-full" required>
-                    <option value="">Seleccionar categoría</option>
-                    @foreach ($categories as $category)
-                        <option value="{{ $category->id }}">{{ $category->name }}</option>
-                    @endforeach
-                </select>
-            </div>
+                    <div class="flex space-x-4">
+                        <div class="flex-1">
+                            <label for="category_id"
+                                class="block text-dm font-medium text-dark-600 dark:text-light-100">
+                                Categoría
+                            </label>
+                            <select id="category_id" name="category_id" class="mt-1 block form-input w-full" required>
+                                <option value="">Seleccionar categoría</option>
+                                @foreach ($categories as $category)
+                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
 
-            <div class="flex-1">
-                <label for="work_schedule"
-                    class="block text-dm font-medium text-dark-600 dark:text-light-100">
-                    Jornada
-                </label>
-                <select id="work_schedule" name="work_schedule" class="mt-1 block form-input w-full" required>
-                    <option value="">Seleccionar jornada</option>
-                    <option value="Full time">Completa</option>
-                    <option value="Part time">Parcial</option>
-                </select>
-            </div>
-        </div>
+                        <div class="flex-1">
+                            <label for="work_schedule"
+                                class="block text-dm font-medium text-dark-600 dark:text-light-100">
+                                Jornada
+                            </label>
+                            <select id="work_schedule" name="work_schedule" class="mt-1 block form-input w-full"
+                                required>
+                                <option value="">Seleccionar jornada</option>
+                                <option value="Full time">Completa</option>
+                                <option value="Part time">Parcial</option>
+                            </select>
+                        </div>
+                    </div>
 
-        <div class="mb-4">
-            <label for="selectProvincias"
-                class="block mb-2 text-base font-medium text-dark-900 dark:text-light-400">
-                Provincia
-            </label>
-            <select id="selectProvincias" name="province" class="mt-1 block form-input w-full" required>
-                <option value="">Elige una provincia</option>
-            </select>
-        </div>
+                    <div class="mb-4">
+                        <label for="selectProvincias"
+                            class="block mb-2 text-base font-medium text-dark-900 dark:text-light-400">
+                            Provincia
+                        </label>
+                        <select id="selectProvincias" name="province" class="mt-1 block form-input w-full" required>
+                            <option value="">Elige una provincia</option>
+                        </select>
+                    </div>
 
-        <div class="mb-4">
-            <label for="selectLocalidades"
-                class="block mb-2 text-base font-medium text-dark-900 dark:text-light-400">
-                Ciudad
-            </label>
-            <select id="selectLocalidades" name="locality" class="mt-1 block form-input w-full" required>
-                <option value="">Elige una localidad</option>
-            </select>
-        </div>
+                    <div class="mb-4">
+                        <label for="selectLocalidades"
+                            class="block mb-2 text-base font-medium text-dark-900 dark:text-light-400">
+                            Ciudad
+                        </label>
+                        <select id="selectLocalidades" name="locality" class="mt-1 block form-input w-full" required>
+                            <option value="">Elige una localidad</option>
+                        </select>
+                    </div>
 
-        <div>
-            <label for="job_description"
-                class="block text-dm font-medium text-dark-700 dark:text-dark-200">Descripción</label>
-            <textarea id="job_description" name="job_description" rows="4"
-                class="mt-1 block w-full rounded-md p-2 text-dark-700 text-sm sm:text-dm"
-                required></textarea>
-        </div>
+                    <div>
+                        <label for="job_description"
+                            class="block text-dm font-medium text-dark-700 dark:text-dark-200">Descripción</label>
+                        <textarea id="job_description" name="job_description" rows="4"
+                            class="mt-1 block w-full rounded-md p-2 text-dark-700 text-sm sm:text-dm"
+                            required></textarea>
+                    </div>
 
-    </div>
+                </div>
 
-    <div class="flex justify-end mt-4 space-x-2">
-        <button type="button" id="close-modal-btn" class="btn-danger">Cancelar</button>
-        <button type="submit" class="btn-primary">Publicar</button>
-    </div>
-</form>
+                <div class="flex justify-end mt-4 space-x-2">
+                    <button type="button" id="close-modal-btn" class="btn-danger">Cancelar</button>
+                    <button type="submit" class="btn-primary">Publicar</button>
+                </div>
+            </form>
 
-<script src="{{ asset('api-arg.js') }}"></script>
+            <script src="{{ asset('api-arg.js') }}"></script>
 
 
-    <script>
+            <script>
 
-        const panel = document.getElementById('panel');
-        const toggleButton = document.getElementById('toggle-button');
-        const showFiltersButton = document.getElementById('show-filters-button');
+                const panel = document.getElementById('panel');
+                const toggleButton = document.getElementById('toggle-button');
+                const showFiltersButton = document.getElementById('show-filters-button');
 
-        toggleButton.addEventListener('click', () => {
-            panel.classList.toggle('hidden');
-        });
+                toggleButton.addEventListener('click', () => {
+                    panel.classList.toggle('hidden');
+                });
 
-        showFiltersButton.addEventListener('click', () => {
-            panel.classList.remove('hidden');
-        });
+                showFiltersButton.addEventListener('click', () => {
+                    panel.classList.remove('hidden');
+                });
 
-        const openModalBtn = document.getElementById('open-modal-btn');
-        const closeModalBtn = document.getElementById('close-modal-btn');
-        const modal = document.getElementById('modal');
+                const openModalBtn = document.getElementById('open-modal-btn');
+                const closeModalBtn = document.getElementById('close-modal-btn');
+                const modal = document.getElementById('modal');
 
-        // Abre el modal
-        openModalBtn.addEventListener('click', () => {
-            modal.classList.remove('hidden');
-        });
+                // Abre el modal
+                openModalBtn.addEventListener('click', () => {
+                    modal.classList.remove('hidden');
+                });
 
-        // Cierra el modal
-        closeModalBtn.addEventListener('click', () => {
-            modal.classList.add('hidden');
-        });
+                // Cierra el modal
+                closeModalBtn.addEventListener('click', () => {
+                    modal.classList.add('hidden');
+                });
 
-        // Cierra el modal si se hace clic fuera del área del modal
-        window.addEventListener('click', (event) => {
-            if (event.target === modal) {
-                modal.classList.add('hidden');
-            }
-        });
-    </script>
+                // Cierra el modal si se hace clic fuera del área del modal
+                window.addEventListener('click', (event) => {
+                    if (event.target === modal) {
+                        modal.classList.add('hidden');
+                    }
+                });
+            </script>
 </x-page>

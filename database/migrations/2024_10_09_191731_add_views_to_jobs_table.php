@@ -6,6 +6,11 @@ use Illuminate\Support\Facades\Schema;
 
 class AddViewsToJobsTable extends Migration
 {
+     /**database\migrations\2024_10_09_191731_add_views_to_jobs_table.php
+     * Run the migrations.
+     *
+     * @return void
+     */
     public function up()
     {
         Schema::table('jobs', function (Blueprint $table) {

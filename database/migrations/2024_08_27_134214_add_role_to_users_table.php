@@ -8,6 +8,7 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
+     * database\migrations\2024_08_27_134214_add_role_to_users_table.php
      */
     public function up()
     {

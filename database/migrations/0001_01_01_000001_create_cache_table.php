@@ -8,6 +8,7 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
+     * database\migrations\0001_01_01_000001_create_cache_table.php
      */
     public function up(): void
     {
